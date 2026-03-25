@@ -24,7 +24,7 @@ const Signup = ({ darkMode }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // ✅ Required field validation
+    // Required field validation
     if (!fullName || !username || !email || !password || !confirmPassword) {
       alert("Please fill in all fields!");
       return;
@@ -36,10 +36,10 @@ const Signup = ({ darkMode }) => {
       return;
     }
 
-    // ✅ Get existing users from localStorage
+    // Get existing users from localStorage
     const existingUsers = JSON.parse(localStorage.getItem("users")) || [];
 
-    // ✅ Duplicate email/username check
+    // Duplicate email/username check
     const emailExists = existingUsers.find(user => user.email === email);
     const usernameExists = existingUsers.find(user => user.username === username);
 
@@ -53,7 +53,7 @@ const Signup = ({ darkMode }) => {
       return;
     }
 
-    // ✅ Create new user object
+    // Create new user object
     const newUser = {
       fullName,
       username,
@@ -62,13 +62,13 @@ const Signup = ({ darkMode }) => {
       tasks: [], // future dashboard tasks
     };
 
-    // ✅ Save new user in localStorage
+    // Save new user in localStorage
     localStorage.setItem("users", JSON.stringify([...existingUsers, newUser]));
 
-    // ✅ Success message
+    // Success message
     alert("Your account has been registered successfully!");
 
-    // ✅ Redirect to login
+    // Redirect to login
     navigate("/login");
   };
 

@@ -48,7 +48,7 @@ const Dashboard = () => {
       setCurrentUser(users[index]);
     }
 
-    // ✅ Fix: page reset if last item deleted
+    // page reset if last item deleted
     if (tasks.length <= (currentPage - 1) * tasksPerPage && currentPage > 1) {
       setCurrentPage(currentPage - 1);
     }
