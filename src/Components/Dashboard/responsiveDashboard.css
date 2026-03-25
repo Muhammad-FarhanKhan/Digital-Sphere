@@ -1,0 +1,127 @@
+/* ─── RESPONSIVE ─── */
+@media (max-width: 800px) {
+  .container { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; flex-direction: row; justify-content: space-around; }
+  .content { padding: 10px; }
+  .top-boxes { flex-direction: column; gap: 15px; align-items: center; }
+  .task-form { margin: 10px 0; gap: 10px; padding: 15px; }
+  .task-form input, .task-form select { font-size: 13px; }
+  .task-form button { font-size: 13px; padding: 8px 12px; }
+}
+
+
+
+/* ================= BASE (Mobile First - 400px) ================= */
+.container { flex-direction: column; }
+
+.sidebar {
+  width: 100%;
+  flex-direction: column;
+  padding: 10px;
+}
+
+.content { padding: 10px; }
+
+.box {
+  width: 100%;
+  max-width: 100%;
+}
+.date{font-size: 8px;}
+.footer .copyright { font-size: 8px; color: #9ca3af; }
+.left-buttons button {font-size: 8px;}
+.task-form button {font-size: 8px;}
+/* ================= 500px ================= */
+@media (min-width: 500px) {
+  .content { padding: 12px; }
+  .box { max-width: 90%; }
+}
+
+/* ================= 600px ================= */
+@media (min-width: 600px) {
+  .box { max-width: 80%; }
+  .task-form { padding: 15px; }
+}
+
+/* ================= 700px ================= */
+@media (min-width: 700px) {
+  .box { max-width: 70%; }
+.sidebar {
+  width: 100%;
+  flex-direction: column;
+  padding: 10px;
+}
+
+}
+
+/* ================= 800px ================= */
+@media (min-width: 800px) {
+  .container { flex-direction: row; }
+
+  .sidebar {
+    width: 180px;
+    flex-direction: column;
+  }
+
+  .box { max-width: 45%; height: max-content; }
+}
+
+/* ================= 900px ================= */
+@media (min-width: 900px) {
+  .sidebar { width: 200px; }
+  .box { max-width: 40%; }
+  
+}
+
+/* ================= 1000px ================= */
+@media (min-width: 1000px) {
+  .sidebar { width: 220px; }
+  .content { padding: 20px; }
+}
+
+/* ================= 1100px ================= */
+@media (min-width: 1100px) {
+  .box { max-width: 35%; }
+}
+
+/* ================= 1200px ================= */
+@media (min-width: 1200px) {
+  .sidebar { width: 240px; }
+  .box { max-width: 300px; }
+}
+
+/* ================= 1300px ================= */
+@media (min-width: 1300px) {
+  .box { max-width: 320px; }
+}
+
+/* ================= 1400px ================= */
+@media (min-width: 1400px) {
+  .box { max-width: 340px; }
+}
+
+/* ================= 1500px ================= */
+@media (min-width: 1500px) {
+  .box { max-width: 360px; }
+}
+
+/* ================= 1600px ================= */
+@media (min-width: 1600px) {
+  .sidebar { width: 260px; }
+  .box { max-width: 380px; }
+}
+
+/* ================= 1700px ================= */
+@media (min-width: 1700px) {
+  .box { max-width: 400px; }
+}
+
+/* ================= 1800px ================= */
+@media (min-width: 1800px) {
+  .box { max-width: 420px; }
+}
+
+/* ================= 1900px ================= */
+@media (min-width: 1900px) {
+  .box { max-width: 450px; }
+  .content { padding: 30px; }
+}

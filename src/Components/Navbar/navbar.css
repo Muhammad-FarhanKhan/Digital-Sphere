@@ -1,0 +1,90 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px;
+  border-bottom: 1px solid #ccc;
+  background-color: #011d41;
+  color: white;
+}
+
+/* Navbar Left Side */
+.nav-left {
+  font-size: 22px;
+  font-family: "Poppins";
+  font-weight: bolder;
+  cursor: pointer;
+}
+
+.nav-center {
+  flex: 1;
+}
+
+.nav-left span {
+  color: #0981f2;
+}
+
+.nav-right {
+  display: flex;
+  gap: 20px;
+}
+
+/* Themes in Navbar */
+.theme-btn {
+  font-size: 22px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.sun-icon {
+  color: #f3e705;
+  filter: drop-shadow(0 0 10px yellow);
+}
+
+.moon-icon {
+  color: #c0c0c0;
+  filter: drop-shadow(0 0 10px #aaa);
+}
+.sun-icon:hover {
+  transform: rotate(20deg);
+  transition: 0.3s;
+}
+
+.moon-icon:hover {
+  transform: scale(1.1);
+  transition: 0.3s;
+}
+
+/* Username or Profile Name */
+.username {
+  padding: 8px 16px;
+  background-color: #011d41;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.username:hover {
+  background-color: none;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.username:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#username {
+  color: white;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 18px;
+  font-weight: 600;
+}

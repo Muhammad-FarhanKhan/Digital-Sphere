@@ -1,0 +1,231 @@
+/* ================= BASE (Already yours, slightly improved) ================= */
+
+.signup-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px; /* important for small screens */
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  font-family: 'Poppins', sans-serif;
+}
+
+.signup-page.dark {
+  background: linear-gradient(135deg, #1e1e1e, #333);
+}
+
+.signup-card {
+  background-color: #fff;
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 450px; /* responsive fix */
+  transition: 0.3s;
+}
+
+.signup-page.dark .signup-card {
+  background-color: #1f1f1f;
+  color: #fff;
+}
+
+/* ================= TYPOGRAPHY ================= */
+
+.signup-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.brand-color span{
+  color: #2575fc;
+}
+.signup-subtitle {
+  text-align: center;
+  color: #555;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.signup-page.dark .signup-subtitle {
+  color: #ccc;
+}
+
+/* ================= FORM ================= */
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 5px;
+  font-weight: 550;
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px 10px;
+  transition: 0.3s;
+}
+
+.input-container:focus-within {
+  border-color: #2575fc;
+}
+
+.signup-page.dark .input-container {
+  border-color: #555;
+}
+
+.input-container .icon {
+  margin-right: 10px;
+  color: #2575fc;
+}
+
+.signup-page.dark .input-container .icon {
+  color: #fff;
+}
+
+.input-container input {
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 8px;
+  font-size: 0.95rem;
+  background-color: transparent;
+}
+
+.signup-page.dark .input-container input {
+  color: #fff;
+}
+
+/* ================= BUTTON ================= */
+
+.create-btn {
+  background-color: #2575fc;
+  color: #fff;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.create-btn:hover {
+  opacity: 0.9; /* FIX (none was invalid) */
+}
+
+/* ================= TEXT ================= */
+
+.bottom-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: #555;
+  font-weight: 600;
+}
+
+.signup-page.dark .bottom-text {
+  color: #ccc;
+}
+
+.login-btn {
+  border: none;
+  background: none;
+  color: #2575fc;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ================= ERROR ================= */
+
+.error-text {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: -0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Small phones (400px - 576px) */
+@media (max-width: 576px) {
+  .signup-card {
+    padding: 25px 20px;
+    border-radius: 12px;
+  }
+
+  .signup-title {
+    font-size: 1.8rem;
+  }
+
+  .signup-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .input-container {
+    padding: 6px 8px;
+  }
+
+  .input-container input {
+    font-size: 0.85rem;
+  }
+
+  .create-btn {
+    font-size: 1rem;
+    padding: 10px;
+  }
+}
+
+/* Tablets (577px - 768px) */
+@media (max-width: 768px) {
+  .signup-card {
+    max-width: 380px;
+  }
+
+  .signup-title {
+    font-size: 2rem;
+  }
+}
+
+/* Small laptops (769px - 1024px) */
+@media (max-width: 1024px) {
+  .signup-card {
+    max-width: 420px;
+  }
+}
+
+/* Large screens (1200px+) */
+@media (min-width: 1200px) {
+  .signup-card {
+    max-width: 500px;
+  }
+
+  .signup-title {
+    font-size: 2.8rem;
+  }
+}
+
+/* Ultra-wide screens (1600px - 1920px) */
+@media (min-width: 1600px) {
+  .signup-card {
+    max-width: 550px;
+    padding: 50px 40px;
+  }
+
+  .signup-title {
+    font-size: 3rem;
+  }
+
+  .create-btn {
+    font-size: 1.3rem;
+  }
+}

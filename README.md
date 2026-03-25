@@ -1,70 +1,152 @@
-# Getting Started with Create React App
+#  SmartTask Manager
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A fully responsive **SmartTask Management Dashboard** built with React.
+It allows users to manage tasks efficiently with authentication, filtering, drag & drop, and modern UI.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+##  Screenshots
+src/
+│
+├── Assets/
+│   └── App.js
+│   |__ Screenshots
 
-### `npm start`
+###  Authentication Pages
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+![Signup](assets/screenshots/smartTask Signup.png)
+![Login](assets/screenshots/smartTask Login.png)
+![Forgot Password](assets/screenshots/smartTask ForgotPassword.png)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+###  Dashboard
 
-### `npm test`
+![Dashboard](assets/screenshots/smartTask Dashboard.png)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-### `npm run build`
+### 📱 Responsive Design
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+![Mobile View](assets/screenshots/mobileview1,2.png)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+##  Features
 
-### `npm run eject`
+###  Authentication
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+* User Signup & Login
+* Forgot Password & Update Password
+* LocalStorage-based user management
+* Instant navbar update on login/logout
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+###  Task Management
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+* Add, Edit, Delete tasks
+* Task fields:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+  * Name
+  * Priority (Low / Medium / High)
+  * Status (Pending / Completed)
+  * Project
+  * Start Date & Due Date
 
-## Learn More
+###  Advanced Features
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+* Drag & Drop task reordering
+* Pagination system
+* Filter tasks (All / Pending / Completed)
+* Priority color indicators
+* Status color indicators
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+###  UI / UX
 
-### Code Splitting
+* Fully responsive (400px → 1920px)
+* Dark mode toggle 🌙
+* Clean modern UI
+* Table with hover & scroll support
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+##  Technologies Used
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+* React.js
+* React Router DOM
+* CSS (Flexbox + Media Queries)
+* LocalStorage (for data persistence)
+* React Icons
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+##  Folder Structure
 
-### Advanced Configuration
+```
+src/
+│
+├── Assets/
+│   └── App.js
+│   |__ Screenshots
+|   |__ App.css
+|
+├── Components/
+│   ├── Account/
+│   │   ├── signup.jsx
+│   │   ├── login.jsx
+│   │   ├── forgotpassword.jsx
+│   │   └── updatepassword.jsx
+│   │   |__ Account.css
+|   | 
+│   ├── Dashboard/
+│   │   └── dashboard.jsx
+|   |   |__ dashboard.css
+|   |   |__ responsiveDashboard.css
+│   │
+│   └── Navbar/
+│       └── navbar.jsx
+|       |__ navbar.css
+│
+├── utils/
+│   └── auth.js
+│
+└── index.js
+|__ index.css
+|__ App.test.js
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Open in browser:
+👉 http://localhost:3000
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+##  How It Works
+
+* User data is stored in **localStorage**
+* Tasks are saved per user
+* Authentication state updates Navbar instantly using custom events
+
+---
+
+
+##  Future Improvements
+
+* Backend integration (Firebase / Node.js)
+* Real database instead of localStorage
+* Notifications system
+* Task deadlines alerts
+
+---
+
+##  License
+
+This project is open-source and available under the MIT License.
+
+---
+
+## 👨‍💻 Author
+
+Developed by **Muhammad Farhan Khan**
+
+---
+
+⭐ If you like this project, don't forget to star the repo!

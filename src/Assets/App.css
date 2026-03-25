@@ -1,0 +1,10 @@
+.app {
+  background-color: white;
+  color: black;
+  height: 110vh;
+}
+
+.app.dark {
+  background-color: #121212;
+  color: white;
+}
