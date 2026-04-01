@@ -2,10 +2,16 @@ import React, { useState, useEffect, useRef } from "react";
 import "../Dashboard/dashboard.css";
 import "../Dashboard/responsiveDashboard.css";
 import { useNavigate } from "react-router-dom";
-import { getCurrentUser, setCurrentUser, getUsers, saveUsers } from "../utils/auth";
+import {
+  getCurrentUser,
+  setCurrentUser,
+  getUsers,
+  saveUsers,
+} from "../utils/auth";
 
 const Dashboard = () => {
   const navigate = useNavigate();
+
   const [currentUser, setCurrentUserState] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [showForm, setShowForm] = useState(false);
@@ -17,6 +23,7 @@ const Dashboard = () => {
     startDate: "",
     dueDate: "",
   });
+
   const [editIndex, setEditIndex] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [filter, setFilter] = useState("All");
@@ -40,7 +47,7 @@ const Dashboard = () => {
     if (!currentUser) return;
 
     const users = getUsers();
-    const index = users.findIndex(u => u.email === currentUser.email);
+    const index = users.findIndex((u) => u.email === currentUser.email);
 
     if (index !== -1) {
       users[index].tasks = tasks;
@@ -52,7 +59,6 @@ const Dashboard = () => {
     if (tasks.length <= (currentPage - 1) * tasksPerPage && currentPage > 1) {
       setCurrentPage(currentPage - 1);
     }
-
   }, [tasks, currentUser, currentPage]);
 
   // Input change
@@ -130,8 +136,8 @@ const Dashboard = () => {
   };
 
   // Filter tasks
-  const filteredTasks = tasks.filter(task =>
-    filter === "All" ? true : task.status === filter
+  const filteredTasks = tasks.filter((task) =>
+    filter === "All" ? true : task.status === filter,
   );
 
   // Pagination
@@ -140,9 +146,50 @@ const Dashboard = () => {
   const currentTasks = filteredTasks.slice(indexOfFirst, indexOfLast);
   const totalPages = Math.ceil(filteredTasks.length / tasksPerPage);
 
+
+  // HandleName
+  const handleName = (e) => {
+    const { name, value } = e.target;
+
+    if (name === "name") {
+      // Regex: ^[a-zA-Z\s]*$ (Sirf letters aur spaces)
+      // .slice(0, 30) (Max length 30 characters)
+      const onlyLetters = value.replace(/[^a-zA-Z\s]/g, "").slice(0, 30);
+
+      setFormData((prev) => ({
+        ...prev,
+        [name]: onlyLetters,
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
+  };
+
+  // Handle ProjectName
+  const handleProjectName = (e) => {
+  const { name, value } = e.target;
+
+  if (name === "project") {
+    
+    const filteredValue = value.replace(/[^a-zA-Z\s]/g, "");
+
+   
+    if (filteredValue.length <= 40) {
+      setFormData({ ...formData, [name]: filteredValue });
+    } else {
+      alert("Maximum 40 characters allowed!"); // Option: User ko batane ke liye
+    }
+  } else {
+    setFormData({ ...formData, [name]: value });
+  }
+};
+
+
   return (
     <div className="container">
-
       {/* Sidebar */}
       <div className="sidebar">
         <div className="menu">
@@ -156,7 +203,6 @@ const Dashboard = () => {
 
       {/* Content */}
       <div className="content">
-
         {/* Top Boxes */}
         <div className="top-boxes">
           <div className="box" id="blue">
@@ -165,13 +211,13 @@ const Dashboard = () => {
           </div>
 
           <div className="box" id="green">
-            <h3>Completed Tasks</h3>
-            <p>{tasks.filter(t => t.status === "Completed").length}</p>
+            <h3>Completed</h3>
+            <p>{tasks.filter((t) => t.status === "Completed").length}</p>
           </div>
 
           <div className="box" id="orange">
-            <h3>Pending Tasks</h3>
-            <p>{tasks.filter(t => t.status === "Pending").length}</p>
+            <h3>Pending</h3>
+            <p>{tasks.filter((t) => t.status === "Pending").length}</p>
           </div>
         </div>
 
@@ -182,7 +228,7 @@ const Dashboard = () => {
           </button>
 
           <div className="filters">
-            {["All", "Pending", "Completed"].map(f => (
+            {["All", "Pending", "Completed"].map((f) => (
               <button
                 key={f}
                 className={filter === f ? "active" : ""}
@@ -200,25 +246,76 @@ const Dashboard = () => {
         {/* Form */}
         {showForm && (
           <form className="task-form" onSubmit={handleSubmit}>
-            <input type="text" name="name" placeholder="Task Name" value={formData.name} onChange={handleChange} required />
+            {/* Name Here */}
+            <input
+              type="text"
+              name="name"
+              placeholder="Task Name"
+              value={formData.name}
+              onChange={handleName}
+              required
+              minLength="3"
+              maxLength="30"
+              pattern="^[A-Za-z\s]+$"
+              title="Only letters and spaces are allowed"
+              autoComplete="off"
+              className="task-input"
+            />
 
-            <select name="priority" value={formData.priority} onChange={handleChange} required>
+            <select
+              name="priority"
+              value={formData.priority}
+              onChange={handleChange}
+              required
+            >
               <option value="">Select Priority</option>
-              <option className="priority-low" value="Low">Low</option>
-              <option className="priority-medium" value="Medium">Medium</option>
-              <option className="priority-high" value="High">High</option>
+              <option className="priority-low" value="Low">
+                Low
+              </option>
+              <option className="priority-medium" value="Medium">
+                Medium
+              </option>
+              <option className="priority-high" value="High">
+                High
+              </option>
             </select>
 
-            <select name="status" value={formData.status} onChange={handleChange}>
+            <select
+              name="status"
+              value={formData.status}
+              onChange={handleChange}
+            >
               <option>Pending</option>
               <option>Completed</option>
             </select>
 
-            <input type="text" name="project" placeholder="Project" value={formData.project} onChange={handleChange} required />
+            <input
+              type="text"
+              name="project"
+              placeholder="Project Name"
+              value={formData.project}
+              onChange={handleProjectName}
+              minLength={3} 
+              maxLength={40} 
+              required
+            />
+
             <label className="date">Start Date</label>
-            <input  type="date" name="startDate" value={formData.startDate} onChange={handleChange} required />
-             <label className="date">Due Date</label>
-            <input type="date" name="dueDate" value={formData.dueDate} onChange={handleChange} required />
+            <input
+              type="date"
+              name="startDate"
+              value={formData.startDate}
+              onChange={handleChange}
+              required
+            />
+            <label className="date">Due Date</label>
+            <input
+              type="date"
+              name="dueDate"
+              value={formData.dueDate}
+              onChange={handleChange}
+              required
+            />
 
             <button type="submit">
               {editIndex !== null ? "Save Changes" : "Add Task"}
@@ -253,17 +350,36 @@ const Dashboard = () => {
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={() => handleDrop(indexOfFirst + i)}
               >
-                <td>{t.name}</td>
-                <td className="priority">{t.priority}</td>
-                <td className={t.status === "Completed" ? "status-completed" : "status-pending"}>
+                <td data-label="Task Name">{t.name}</td>
+                <td data-label="Priority" className="priority">
+                  {t.priority}
+                </td>
+                <td
+                  data-label="Status"
+                  className={
+                    t.status === "Completed"
+                      ? "status-completed"
+                      : "status-pending"
+                  }
+                >
                   {t.status}
                 </td>
-                <td>{t.project}</td>
-                <td>{t.startDate}</td>
-                <td>{t.dueDate}</td>
+                <td data-label="Project">{t.project}</td>
+                <td data-label="Start Date">{t.startDate}</td>
+                <td data-label="Due Date">{t.dueDate}</td>
                 <td>
-                  <button className="edit-btn" onClick={() => handleEdit(indexOfFirst + i)}>✏️</button>
-                  <button className="delete-btn" onClick={() => handleDelete(indexOfFirst + i)}>🗑️</button>
+                  <button
+                    className="edit-btn"
+                    onClick={() => handleEdit(indexOfFirst + i)}
+                  >
+                    ✏️
+                  </button>
+                  <button
+                    className="delete-btn"
+                    onClick={() => handleDelete(indexOfFirst + i)}
+                  >
+                    🗑️
+                  </button>
                 </td>
               </tr>
             ))}
@@ -273,20 +389,29 @@ const Dashboard = () => {
         {/* Pagination */}
         <div className="footer">
           <div className="left-buttons">
-            <button disabled={currentPage === 1} onClick={() => setCurrentPage(currentPage - 1)}>Prev</button>
+            <button
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage(currentPage - 1)}
+            >
+              Prev
+            </button>
 
-            <span style={{ padding: "0 8px", color: "white",  }}>
+            <span style={{ padding: "0 8px", color: "white" }}>
               {currentPage} / {totalPages || 1}
             </span>
 
-            <button disabled={currentPage === totalPages || totalPages === 0} onClick={() => setCurrentPage(currentPage + 1)}>Next</button>
+            <button
+              disabled={currentPage === totalPages || totalPages === 0}
+              onClick={() => setCurrentPage(currentPage + 1)}
+            >
+              Next
+            </button>
           </div>
 
           <div className="copyright">
             © 2026 SmartTask Manager | All Rights Reserved
           </div>
         </div>
-
       </div>
     </div>
   );

@@ -1,127 +1,258 @@
-/* ─── RESPONSIVE ─── */
-@media (max-width: 800px) {
-  .container { flex-direction: column; }
-  .sidebar { width: 100%; height: auto; flex-direction: row; justify-content: space-around; }
-  .content { padding: 10px; }
-  .top-boxes { flex-direction: column; gap: 15px; align-items: center; }
-  .task-form { margin: 10px 0; gap: 10px; padding: 15px; }
-  .task-form input, .task-form select { font-size: 13px; }
-  .task-form button { font-size: 13px; padding: 8px 12px; }
+/* Hover effects (Only for devices with a mouse) */
+@media (hover: hover) {
+  .menu button:hover {
+    background: linear-gradient(90deg, #4338ca, #818cf8);
+    transform: translateX(5px);
+  }
 }
 
+/* ─── MEDIA QUERIES ─── */
 
-
-/* ================= BASE (Mobile First - 400px) ================= */
-.container { flex-direction: column; }
-
-.sidebar {
-  width: 100%;
-  flex-direction: column;
-  padding: 10px;
-}
-
-.content { padding: 10px; }
-
-.box {
-  width: 100%;
-  max-width: 100%;
-}
-.date{font-size: 8px;}
-.footer .copyright { font-size: 8px; color: #9ca3af; }
-.left-buttons button {font-size: 8px;}
-.task-form button {font-size: 8px;}
-/* ================= 500px ================= */
-@media (min-width: 500px) {
-  .content { padding: 12px; }
-  .box { max-width: 90%; }
-}
-
-/* ================= 600px ================= */
-@media (min-width: 600px) {
-  .box { max-width: 80%; }
-  .task-form { padding: 15px; }
-}
-
-/* ================= 700px ================= */
-@media (min-width: 700px) {
-  .box { max-width: 70%; }
-.sidebar {
-  width: 100%;
-  flex-direction: column;
-  padding: 10px;
-}
-
-}
-
-/* ================= 800px ================= */
-@media (min-width: 800px) {
-  .container { flex-direction: row; }
-
+/* 1. Tablet View (Portrait) - e.g., iPad */
+@media (max-width: 1024px) {
   .sidebar {
-    width: 180px;
-    flex-direction: column;
+    width: 200px;
+    padding: 15px;
+  }
+  
+  .menu button {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+
+/* 2. Mobile View - iPhone, Android, Small Tablets */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column; /* Stack top to bottom */
   }
 
-  .box { max-width: 45%; height: max-content; }
+  .sidebar {
+    width: 100%;
+    height: auto; /* Sidebar height adjusts to content */
+    padding: 10px 20px;
+    flex-direction: row; /* Menu items go horizontal on mobile */
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+  }
+
+  .menu {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 0;
+  }
+
+  .menu button {
+    margin-bottom: 0;
+    padding: 8px 12px;
+    font-size: 12px;
+    white-space: nowrap; /* Prevent text wrapping */
+  }
+
+  .logout {
+    margin-top: 0;
+  }
+
+  .logout button {
+    padding: 8px 15px;
+    font-size: 12px;
+  }
 }
 
-/* ================= 900px ================= */
-@media (min-width: 900px) {
-  .sidebar { width: 200px; }
-  .box { max-width: 40%; }
+/* 3. Extra Small Screens - iPhone SE / Small Phones */
+@media (max-width: 480px) {
+  .sidebar {
+    padding: 10px;
+  }
   
+  /* Hide text or use icons only if space is too tight */
+  .menu button span {
+    display: none; 
+  }
+  
+  .menu {
+    gap: 5px;
+  }
 }
 
-/* ================= 1000px ================= */
-@media (min-width: 1000px) {
-  .sidebar { width: 220px; }
-  .content { padding: 20px; }
+
+/* ─── MOBILE UPDATES (Media Query) ─── */
+
+@media screen and (max-width: 768px) {
+  .top-boxes {
+    grid-template-columns: 1fr; /* Mobile par boxes ek ke niche ek */
+    gap: 15px;
+    padding: 0 10px;
+  }
+
+  .box {
+    height: 120px; /* Mobile par height thodi kam */
+    padding: 20px;
+  }
+
+  .box h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .box p {
+    font-size: 28px;
+  }
+
+  .content {
+    padding: 15px;
+    overflow-x: hidden; /* Screen hilne se rokta hai */
+  }
 }
 
-/* ================= 1100px ================= */
-@media (min-width: 1100px) {
-  .box { max-width: 35%; }
+/* Tablet & Mobile (Medium screens) */
+@media (max-width: 768px) {
+  .action-bar {
+    flex-direction: column; /* Stack vertically */
+    align-items: stretch;   /* Buttons take full width */
+    gap: 20px;
+  }
+
+  .add-btn {
+    width: 100%;
+    text-align: center;
+    order: 1; /* Keep Add Button at the top or bottom depending on preference */
+  }
+
+  .filters {
+    order: 2;
+    justify-content: center;
+    flex-wrap: wrap; /* Allow filters to wrap to next line if they don't fit */
+  }
 }
 
-/* ================= 1200px ================= */
-@media (min-width: 1200px) {
-  .sidebar { width: 240px; }
-  .box { max-width: 300px; }
+/* Small Mobile (iPhone SE, etc.) */
+@media (max-width: 480px) {
+  .filters {
+    display: flex;
+    overflow-x: auto; /* Enable horizontal scroll for filters */
+    padding-bottom: 5px; /* Space for scrollbar if visible */
+    justify-content: flex-start;
+    -webkit-overflow-scrolling: touch; /* Smooth scroll for iOS */
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for a cleaner look */
+  }
+
+  .filters button {
+    flex: 0 0 auto; /* Prevent buttons from shrinking */
+    font-size: 12px;
+    padding: 8px 12px;
+  }
 }
 
-/* ================= 1300px ================= */
-@media (min-width: 1300px) {
-  .box { max-width: 320px; }
+
+/* ─── RESPONSIVE STYLES ─── */
+
+@media screen and (max-width: 768px) {
+  /* Task Form ko single column mein set karna */
+  .task-form {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  /* Table ko 'Block' mein convert karna taake cards ban jayen */
+  .task-table, 
+  .task-table thead, 
+  .task-table tbody, 
+  .task-table th, 
+  .task-table td, 
+  .task-table tr {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+
+    
+  }
+
+  /* Header (th) ko hide karna kyunke hum label use karenge */
+  .task-table thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+
+  .task-table tr {
+    margin-bottom: 15px;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    padding: 8px;
+  }
+
+  .task-table td {
+    border: none;
+    position: relative;
+    padding-left: 50% !important; /* Label ke liye jagah */
+    text-align: right !important;
+    max-width: 100%;
+    border-bottom: 1px solid #2d3748;
+  }
+
+  .task-table td:last-child {
+    border-bottom: 0;
+    text-align: center !important;
+    padding-left: 12px !important;
+  }
+
+  /* Har cell ke samne "Title" dikhanay ke liye labels */
+  .task-table td::before {
+    content: attr(data-label); /* HTML mein 'data-label' attribute hona chahiye */
+    position: absolute;
+    left: 12px;
+    width: 45%;
+    text-align: left;
+    font-weight: bold;
+    color: #9ca3af;
+  }
+
+  /* Buttons ko mobile par bara karna */
+  .edit-btn, .delete-btn {
+    padding: 8px 16px;
+    font-size: 14px;
+    margin: 5px;
+    width: 40%;
+  }
 }
 
-/* ================= 1400px ================= */
-@media (min-width: 1400px) {
-  .box { max-width: 340px; }
-}
 
-/* ================= 1500px ================= */
-@media (min-width: 1500px) {
-  .box { max-width: 360px; }
-}
 
-/* ================= 1600px ================= */
-@media (min-width: 1600px) {
-  .sidebar { width: 260px; }
-  .box { max-width: 380px; }
-}
+/* ─── FOOTER RESPONSIVE ─── */
 
-/* ================= 1700px ================= */
-@media (min-width: 1700px) {
-  .box { max-width: 400px; }
-}
+@media screen and (max-width: 768px) {
+  .footer {
+    flex-direction: column; /* Items ko upar neechay karne ke liye */
+    gap: 20px;              /* Buttons aur copyright ke darmiyan fasla */
+    text-align: center;
+    padding: 20px;
+  }
 
-/* ================= 1800px ================= */
-@media (min-width: 1800px) {
-  .box { max-width: 420px; }
-}
+  .left-buttons {
+    flex-wrap: wrap;       /* Agar buttons zyada hon to dusri line mein aa jayen */
+    justify-content: center;
+    width: 100%;
+    gap: 8px;
+  }
 
-/* ================= 1900px ================= */
-@media (min-width: 1900px) {
-  .box { max-width: 450px; }
-  .content { padding: 30px; }
+  .left-buttons button {
+    flex: 1 1 auto;        /* Buttons ko barabar width dena (optional) */
+    min-width: 100px;      /* Taake touch karne mein asani ho */
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  .footer .copyright {
+    order: 2;              /* Copyright ko sab se neechay dikhanay ke liye */
+    font-size: 12px;
+    width: 100%;
+    border-top: 1px solid #374151;
+    padding-top: 15px;
+  }
 }
